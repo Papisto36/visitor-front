@@ -1,0 +1,87 @@
+.sidebar {
+  width: 220px;
+  background-color: #1e1e2f;
+  color: white;
+  height: 100%;
+  padding-top: 20px;
+  transition: width 0.3s ease;
+  overflow: hidden;
+}
+
+.sidebar.closed {
+  width: 60px;
+}
+
+.sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+.sidebar li {
+  margin: 5px 0;
+}
+
+.sidebar a,
+.dropdown-btn {
+  color: white;
+  text-decoration: none;
+  padding: 10px 15px;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  width: 100%;
+  text-align: left;
+  font: inherit;
+  transition: background 0.2s;
+}
+
+.sidebar a:hover,
+.dropdown-btn:hover {
+  background-color: #3e4152;
+  border-radius: 6px;
+}
+
+.sidebar a.active {
+  background-color: #3b3e52;
+  border-left: 4px solid #5e81f4;
+}
+
+.submenu {
+  padding-left: 20px;
+  margin-top: 5px;
+  animation: slideDown 0.3s ease;
+}
+
+.submenu li a {
+  font-size: 0.9rem;
+}
+
+.arrow {
+  margin-left: auto;
+  transition: transform 0.3s ease;
+}
+
+.arrow.open {
+  transform: rotate(180deg);
+}
+
+.icon {
+  width: 24px;
+  text-align: center;
+}
+
+/* Animation d’ouverture du sous-menu */
+@keyframes slideDown {
+  from {
+    opacity: 0;
+    transform: translateY(-5px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

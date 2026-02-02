@@ -1,0 +1,136 @@
+<div class="container">
+  <h2>Formulaire visiteur</h2>
+
+  <form (ngSubmit)="onSubmit()" #visitorForm="ngForm">
+
+    <!-- Date et heure -->
+    <label for="datetime">Date et heure :</label>
+    <div class="datetime-group">
+      <input
+        type="date"
+        id="date"
+        name="date"
+        [(ngModel)]="visitor.date"
+        required
+      />
+      <input
+        type="time"
+        id="time"
+        name="time"
+        [(ngModel)]="visitor.heure"
+        required
+      />
+      <select id="ampm" name="ampm" [(ngModel)]="visitor.meridien" required>
+        <option value="AM">AM</option>
+        <option value="PM">PM</option>
+      </select>
+    </div>
+
+    <!-- Nom & Prénom du visiteur -->
+    <div class="form-group">
+      <label>Nom et prénom du visiteur :</label>
+      <div class="name-group">
+        <input
+          type="text"
+          placeholder="Nom"
+          name="Nom"
+          [(ngModel)]="visitor.nom"
+          required
+        />
+        <input
+          type="text"
+          placeholder="Prénom"
+          name="Prenom"
+          [(ngModel)]="visitor.prenom"
+          required
+        />
+      </div>
+    </div>
+
+    <div class="form-group">
+      <label for="CIN">CIN :</label>
+      <input
+        type="text"
+        id="CIN"
+        name="CIN"
+        placeholder="CIN"
+        [(ngModel)]="visitor.cin"
+      />
+    </div>
+
+    <!-- Téléphone -->
+    <label for="telephone">Téléphone :</label>
+    <input
+      type="number"
+      id="telephone"
+      name="telephone"
+      [(ngModel)]="visitor.telephone"
+      required
+    />
+
+     <!-- Compagnie -->
+    <div class="form-group">
+      <label for="compagnie">Compagnie :</label>
+      <input
+        type="text"
+        id="compagnie"
+        name="compagnie"
+        placeholder="Nom de la compagnie"
+        [(ngModel)]="visitor.compagnie"
+      />
+    </div>
+
+    <!-- Nom & prénom du visité -->
+<div class="form-group">
+  <label>Nom et prénom du visité :</label>
+  <div class="name-group">
+    <div class="field">
+      <input
+        type="text"
+        placeholder="Nom du visité"
+        name="NomVisite"
+        [(ngModel)]="visitor.nomDuVisite"
+      />
+    </div>
+    <div class="field">
+      <input
+        type="text"
+        placeholder="Prénom du visité"
+        name="PrenomVisite"
+        [(ngModel)]="visitor.prenomDuVisite"
+      />
+    </div>
+  </div>
+</div>
+
+
+
+    <!-- Raison -->
+    <label for="raison">Raison de la visite :</label>
+    <select
+      id="raison"
+      name="raison"
+      [(ngModel)]="visitor.raison"
+      required
+    >
+      <option value="">-- Choisir une raison --</option>
+      <option value="Entretien">Entretien</option>
+      <option value="Livraison">Livraison</option>
+      <option value="Visite amicale">Visite amicale</option>
+      <option value="Autre">Autre</option>
+    </select>
+
+    <!-- Notes -->
+    <label for="notes">Notes :</label>
+    <textarea
+      id="notes"
+      name="notes"
+      [(ngModel)]="visitor.notes"
+      rows="3"
+    ></textarea>
+
+    <!-- Bouton de soumission -->
+    <button type="submit">Enregistrer</button>
+
+  </form>
+</div>

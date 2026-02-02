@@ -1,0 +1,60 @@
+<nav class="sidebar" [class.closed]="!isOpen">
+  <ul>
+    <!-- Dashboard -->
+    <li>
+      <a routerLink="/admin/dashboard" routerLinkActive="active">
+        <span class="icon">🏠</span>
+        <span class="label" *ngIf="isOpen">Accueil</span>
+      </a>
+    </li>
+
+    <!-- Utilisateurs avec sous-menu -->
+    <li class="dropdown" *ngIf="authService.isAdmin()">
+      <button class="dropdown-btn" (click)="toggleUserMenu()">
+        <span class="icon">👤</span>
+        <span class="label" *ngIf="isOpen">Utilisateurs</span>
+        <span class="arrow" [class.open]="userMenuOpen && isOpen">▾</span>
+      </button>
+
+      <!-- Sous-menu -->
+      <ul class="submenu" *ngIf="userMenuOpen && isOpen">
+  <li><a [routerLink]="['/admin', 'users', 'manage']" routerLinkActive="active">Gérer utilisateurs</a></li>
+<li><a [routerLink]="['/admin', 'users', 'list']" routerLinkActive="active">Liste des utilisateurs</a></li>
+</ul>
+
+<li class="dropdown">
+      <button class="dropdown-btn" (click)="toggleAgentMenu()">
+        <span class="icon">👤</span>
+        <span class="label" *ngIf="isOpen">Agents</span>
+        <span class="arrow" [class.open]="agentMenuOpen && isOpen">▾</span>
+      </button>
+
+      <!-- Sous-menu -->
+      <ul class="submenu" *ngIf="agentMenuOpen && isOpen">
+  <li><a [routerLink]="['/admin', 'agents', 'manage']"  routerLinkActive="active">Gérer agents</a></li>
+<li><a [routerLink]="['/admin', 'agents', 'list']" routerLinkActive="active">Liste des agents</a></li>
+</ul>
+
+<li class="dropdown">
+      <button class="dropdown-btn" (click)="toggleGuestMenu()">
+        <span class="icon">👤</span>
+        <span class="label" *ngIf="isOpen">Visiteurs</span>
+        <span class="arrow" [class.open]="guestMenuOpen && isOpen">▾</span>
+      </button>
+
+      <!-- Sous-menu -->
+      <ul class="submenu" *ngIf="guestMenuOpen && isOpen">
+  <li><a [routerLink]="['/admin', 'guests', 'manage']" routerLinkActive="active">Gérer les visiteurs</a></li>
+  <li><a [routerLink]="['/admin', 'guests', 'list']" routerLinkActive="active">Listes des visiteurs</a></li>
+    </ul>
+
+
+    <!-- Paramètres -->
+    <li>
+      <a routerLink="/admin/settings" routerLinkActive="active">
+        <span class="icon">⚙️</span>
+        <span class="label" *ngIf="isOpen">Paramètres</span>
+      </a>
+    </li>
+  </ul>
+</nav>

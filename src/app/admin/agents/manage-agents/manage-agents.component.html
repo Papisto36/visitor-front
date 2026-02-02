@@ -1,0 +1,122 @@
+<div class="page-watermark"></div>
+
+<div class="manage-users-container">
+  <!-- ton contenu -->
+</div>
+<div class="manage-users-container">
+  <h2>Gestion des agents 🧑‍💼</h2>
+
+  <form [formGroup]="agentForm" (ngSubmit)="onSubmit()" class="user-form">
+
+    <div class="form-group">
+      <label>Nom :</label>
+      <input formControlName="nom">
+    </div>
+
+    <div class="form-group">
+      <label>Prénom :</label>
+      <input formControlName="prenom">
+    </div>
+
+    <div class="form-group">
+      <label>Matricule :</label>
+      <input type="number"
+        formControlName="matricule"
+        placeholder="Matricule"
+        min="1"
+        step="1"
+        inputmode="numeric"
+        (keydown)="blockInvalidKeys($event)">
+      <div class="error" *ngIf="agentForm.get('matricule')?.invalid && agentForm.get('matricule')?.touched">
+  Le matricule doit être un entier positif supérieur à 0
+</div>
+    </div>
+
+    <div class="form-group">
+      <label>Direction :</label>
+      <input formControlName="direction">
+    </div>
+
+    <div class="form-group">
+      <label>Heure d'arrivée :</label>
+      <input type="time" formControlName="heureArrivee" >
+    </div>
+
+    <div class="form-group">
+      <label>Heure de départ :</label>
+      <input type="time" formControlName="heureDepart" >
+    </div>
+
+    <div class="form-group">
+      <label>Motif :</label>
+      <input formControlName="motif">
+    </div>
+
+    <div class="form-group">
+      <label>Signature :</label>
+      <input formControlName="signature">
+    </div>
+
+    <div class="form-actions">
+      <button type="submit" [disabled]="agentForm.invalid">
+        {{ editingAgent ? 'Modifier' : 'Ajouter' }}
+      </button>
+
+      <button
+        *ngIf="editingAgent"
+        type="button"
+        (click)="cancelEdit()"
+        class="cancel-btn">
+        Annuler
+      </button>
+    </div>
+  </form>
+
+  <div class="user-list">
+    <h3>Liste des agents</h3>
+
+    <div *ngIf="isLoading" class="loading">Chargement...</div>
+
+    <table *ngIf="!isLoading && agents.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>Matricule</th>
+          <th>Direction</th>
+          <th>Arrivée</th>
+          <th>Départ</th>
+          <th>Motif</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let a of agents">
+          <td>{{ a.id }}</td>
+          <td>{{ a.nom }}</td>
+          <td>{{ a.prenom }}</td>
+          <td>{{ a.matricule }}</td>
+          <td>{{ a.direction }}</td>
+          <td>{{ a.heureArrivee }}</td>
+          <td>{{ a.heureDepart }}</td>
+          <td>{{ a.motif }}</td>
+          <td>
+            <button (click)="editAgent(a)">✏️</button>
+            <button
+                      *ngIf="authService.getRole() === 'admin'"
+                    (click)="deleteAgent(a.id!)">
+                    🗑️
+            </button>
+
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!isLoading && agents.length === 0" class="empty">
+      Aucun agent trouvé.
+    </p>
+  </div>
+</div>

@@ -1,0 +1,54 @@
+<div class="page-watermark"></div>
+
+<div class="manage-users-container">
+  <!-- ton contenu -->
+</div>
+<div class="agent-list-container">
+
+  <h2>Liste des agents 👮‍♂️</h2>
+
+  <!-- Recherche -->
+  <input
+    type="text"
+    placeholder="🔍Rechercher par nom, matricule, direction..."
+    [(ngModel)]="searchText"
+    (input)="search()"
+    class="search-input"
+  >
+
+  <div *ngIf="isLoading" class="loading">Chargement...</div>
+
+  <table *ngIf="!isLoading && filteredAgents.length > 0">
+    <thead>
+      <tr>
+        <th>ID</th>
+        <th>Nom complet</th>
+        <th>Matricule</th>
+        <th>Direction</th>
+        <th>Arrivée</th>
+        <th>Départ</th>
+        <th>Motif</th>
+
+      </tr>
+    </thead>
+
+    <tbody>
+      <tr *ngFor="let agent of filteredAgents">
+        <td>{{ agent.id }}</td>
+        <td>{{ agent.nom }} {{ agent.prenom }}</td>
+        <td>{{ agent.matricule }}</td>
+        <td>{{ agent.direction }}</td>
+        <td>{{ agent.heureArrivee }}</td>
+        <td>{{ agent.heureDepart }}</td>
+        <td>{{ agent.motif || '-' }}</td>
+
+
+      </tr>
+    </tbody>
+  </table>
+
+  <p *ngIf="!isLoading && filteredAgents.length === 0" class="empty">
+    Aucun agent trouvé.
+  </p>
+
+</div>

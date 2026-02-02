@@ -1,1 +1,32 @@
 /* You can add global styles to this file, and also import other style files */
+/* --- RESET GLOBAL --- */
+html, body {
+  height: 100%;
+  margin: 0;
+  background: #f9fafb;
+}
+
+
+/* Supprime aussi tout espace autour des composants racine */
+app-root, app-admin {
+  display: block;
+  margin: 0;
+  padding: 0;
+  height: 100%;
+}
+
+/* 🕵️ Filigrane global */
+.page-watermark {
+  position: fixed;
+  bottom: 180px;
+  right: 80px;
+  width: 600px;
+  height: 600px;
+  background-image: url('/assets/logo.png');
+  background-repeat: no-repeat;
+  background-size: contain;
+  opacity: 0.04;
+  pointer-events: none;
+  z-index: 0;
+}
+

@@ -1,0 +1,143 @@
+<div class="page-watermark"></div>
+
+<div class="manage-users-container">
+  <!-- ton contenu -->
+</div>
+<div class="manage-users-container">
+  <h2>Gestion des invités 🧑‍💼</h2>
+
+  <!-- Formulaire -->
+  <form [formGroup]="guestForm" (ngSubmit)="onSubmit()" class="user-form">
+
+    <div class="form-group">
+      <label>Date :</label>
+      <input type="date" formControlName="date">
+    </div>
+
+    <div class="form-group">
+      <label>Heure :</label>
+      <input type="time" formControlName="heure">
+    </div>
+
+    <div class="form-group">
+      <label>Méridien :</label>
+      <select formControlName="meridien">
+        <option value="AM">AM</option>
+        <option value="PM">PM</option>
+      </select>
+    </div>
+
+    <div class="form-group">
+      <label>Nom :</label>
+      <input formControlName="nom" placeholder="Ex : Ibrahim">
+    </div>
+
+    <div class="form-group">
+      <label>Prénom :</label>
+      <input formControlName="prenom" placeholder="Ex : Youssouf">
+    </div>
+
+    <div class="form-group">
+      <label>CIN :</label>
+      <input formControlName="cin" placeholder="Ex :05864/21/CPNY">
+    </div>
+
+    <div class="form-group">
+      <label>Téléphone :</label>
+      <input type="number" formControlName="telephone" placeholder="Ex : +227...">
+    </div>
+
+    <div class="form-group">
+      <label>Compagnie :</label>
+      <input formControlName="compagnie" placeholder="Ex : Orange Niger">
+    </div>
+
+    <div class="form-group">
+      <label>Nom du Visité :</label>
+      <input formControlName="nomDuVisite" placeholder="Ex : Mahamane">
+    </div>
+
+    <div class="form-group">
+      <label>Prénom du Visité :</label>
+      <input formControlName="prenomDuVisite" placeholder="Ex : Abdou">
+    </div>
+
+    <div class="form-group">
+      <label>Raison :</label>
+      <input formControlName="raison" placeholder="Ex : Dépôt de dossier">
+    </div>
+
+    <div class="form-group">
+      <label>Notes :</label>
+      <input formControlName="notes" placeholder="Notes supplémentaires">
+    </div>
+
+    <!-- Boutons -->
+    <div class="form-actions">
+      <button type="submit" [disabled]="guestForm.invalid">
+        {{ editingGuest ? 'Modifier' : 'Ajouter' }}
+      </button>
+
+      <button
+        *ngIf="editingGuest"
+        type="button"
+        (click)="cancelEdit()"
+        class="cancel-btn">
+        Annuler
+      </button>
+    </div>
+  </form>
+
+  <!-- Liste des invités -->
+  <div class="user-list">
+    <h3>Liste des invités</h3>
+
+    <div *ngIf="isLoading" class="loading">Chargement...</div>
+
+    <table *ngIf="!isLoading && guests.length > 0">
+      <thead>
+        <tr>
+          <th>ID</th>
+          <th>Date</th>
+          <th>Heure</th>
+          <th>Nom</th>
+          <th>Prénom</th>
+          <th>CIN</th>
+          <th>Téléphone</th>
+          <th>Compagnie</th>
+          <th>Visité</th>
+          <th>Raison</th>
+          <th>Notes</th>
+          <th>Actions</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let g of guests">
+          <td>{{ g.id }}</td>
+          <td>{{ g.date }}</td>
+          <td>{{ g.heure }} {{ g.meridien }}</td>
+          <td>{{ g.nom }}</td>
+          <td>{{ g.prenom }}</td>
+           <td>{{ g.cin }}</td>
+          <td>{{ g.telephone }}</td>
+          <td>{{ g.compagnie }}</td>
+          <td>{{ g.nomDuVisite }} {{ g.prenomDuVisite }}</td>
+          <td>{{ g.raison }}</td>
+          <td>{{ g.notes }}</td>
+
+          <td>
+            <button (click)="editGuest(g)">✏️</button>
+            <button
+            *ngIf="authService.getRole() === 'admin'"
+            (click)="deleteGuest(g.id)">🗑️</button>
+          </td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p *ngIf="!isLoading && guests.length === 0" class="empty">
+      Aucun invité trouvé.
+    </p>
+  </div>
+</div>

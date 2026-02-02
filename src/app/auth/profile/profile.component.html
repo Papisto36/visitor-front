@@ -1,0 +1,18 @@
+<div class="profile-container">
+  <h2>Mon profil 👤</h2>
+
+  <div class="profile-card">
+    <p><strong>Nom :</strong> {{ user?.name }}</p>
+    <p><strong>Username :</strong> {{ user?.username }}</p>
+    <p><strong>Email :</strong> {{ user?.email }}</p>
+    <p><strong>Rôle :</strong> {{ user?.role }}</p>
+  </div>
+
+  <h3>Changer mot de passe 🔐</h3>
+
+  <form [formGroup]="passwordForm" (ngSubmit)="changePassword()">
+    <input type="password" placeholder="Ancien mot de passe" formControlName="oldPassword">
+    <input type="password" placeholder="Nouveau mot de passe" formControlName="newPassword">
+    <button type="submit">Modifier</button>
+  </form>
+</div>

@@ -1,0 +1,14 @@
+<nav class="navbar">
+  <button class="menu-btn" (click)="onToggleSidebar()">☰</button>
+
+  <!-- LOGO + TEXTE cliquable -->
+  <div class="brand" routerLink="/admin">
+    <img src="assets/logo.png" alt="Logo" class="brand-logo" />
+    <span class="brand-text">CNUT SECURITY</span>
+  </div>
+
+  <div class="nav-actions">
+    <button [routerLink]="['/admin/profile']">Profil</button>
+    <button (click)="logout()">Déconnexion</button>
+  </div>
+</nav>
